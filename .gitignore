@@ -1,0 +1,10 @@
+node_modules
+.next
+.env
+.env.local
+.vercel
+# Ảnh cá nhân: KHÔNG đưa lên repository
+private/photos/*
+!private/photos/.gitkeep
+*.zip
+tsconfig.tsbuildinfo

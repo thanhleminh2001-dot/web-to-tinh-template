@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --font-body: "Quicksand", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-cute: "Itim", "Quicksand", system-ui, sans-serif;
+  --font-hand: "Dancing Script", "Itim", cursive;
+  --color-pink: #f4a3bd;
+  --color-pinkd: #e0567f;
+  --color-blush: #ffe4ee;
+  --color-sky: #bfe0f7;
+  --color-skyd: #6fa8dc;
+  --color-cream: #fff8ef;
+  --color-lilac: #d9c8f2;
+  --color-lilacd: #9b84c9;
+  --color-ink: #5b3a4b;
+  --color-night: #2c3a6b;
+}
+
+html, body { height: 100%; }
+body { margin: 0; font-family: var(--font-body); color: var(--color-ink); background: #fff6f9; -webkit-tap-highlight-color: transparent; overflow-x: clip; }
+button { cursor: pointer; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--color-pinkd); outline-offset: 3px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: .75rem 1.6rem; border-radius: 999px; font-family: var(--font-cute); font-size: 1.1rem; color: #fff; background: linear-gradient(180deg, #f78fb0, #e0567f); box-shadow: 0 5px 0 #c23d66, 0 10px 24px rgba(224,86,127,.35); transition: transform .12s, box-shadow .12s; }
+.btn:active { transform: translateY(4px); box-shadow: 0 1px 0 #c23d66, 0 4px 10px rgba(224,86,127,.3); }
+.btn-soft { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 44px; padding: .6rem 1.2rem; border-radius: 999px; font-family: var(--font-cute); background: #fff; color: var(--color-ink); border: 2px solid #f6c9d7; }
+.card { background: rgba(255,255,255,.88); border: 2px solid #fff; border-radius: 24px; box-shadow: 0 12px 40px rgba(155,132,201,.22); backdrop-filter: blur(8px); }
+
+@keyframes bob { 50% { transform: translateY(-8px); } }
+@keyframes wiggle { 25% { transform: rotate(-6deg) translateY(-6px); } 75% { transform: rotate(6deg) translateY(-6px); } }
+@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes drift { from { transform: translateX(-30vw); } to { transform: translateX(130vw); } }
+@keyframes fall { 0% { transform: translate3d(0,-10vh,0) rotate(0); } 100% { transform: translate3d(var(--dx,40px),110vh,0) rotate(540deg); } }
+@keyframes twinkle { 50% { opacity: .25; transform: scale(.7); } }
+@keyframes floatUp { 0% { transform: translateY(0) scale(.6); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-120px) scale(1.1); opacity: 0; } }
+@keyframes pulseSoft { 50% { transform: scale(1.05); opacity: .85; } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
+@keyframes shake { 20%, 60% { transform: translateX(-3px) rotate(-1deg); } 40%, 80% { transform: translateX(3px) rotate(1deg); } }
+@keyframes glow { 50% { text-shadow: 0 0 18px #ffb3cc, 0 0 36px #ffd6e4; } }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-26px) scaleY(1.05); } 55% { transform: translateY(0) scaleY(.92); } }
+
+.bob { animation: bob 3s ease-in-out infinite; }
+.wiggle { animation: wiggle .7s ease-in-out infinite; transform-origin: 50% 90%; }
+.hop { animation: hop .9s ease-in-out infinite; }
+.blink { animation: blink 4.5s infinite; transform-box: fill-box; transform-origin: center; }
+.twinkle { animation: twinkle 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.pulse-soft { animation: pulseSoft 1.8s ease-in-out infinite; }
+.spin { animation: spin 6s linear infinite; }
+.shake { animation: shake .5s linear infinite; }
+.glow { animation: glow 2.4s ease-in-out infinite; }
+.petal { position: absolute; top: 0; pointer-events: none; animation: fall linear infinite; }
+
+[data-rm="1"] *, [data-rm="1"] *::before, [data-rm="1"] *::after { animation-duration: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0s !important; }
+@media (prefers-reduced-motion: reduce) { .petal, .twinkle, .bob, .wiggle, .hop { animation: none !important; } }
